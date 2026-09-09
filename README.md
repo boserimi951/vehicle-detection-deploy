@@ -24,15 +24,13 @@ Given more time, I would prioritize:
 
 These are data-centric improvements — the deployment pipeline (ONNX export, FastAPI serving, containerization) is independent of model quality and would carry over unchanged to an improved model.
 
-## Deployment Pipeline Progress
+## Deployment Pipeline
 
-- [x] Rung 1 — Export model to ONNX
-- [x] Rung 2 — FastAPI serving with full pre/postprocessing
-- [ ] Rung 3 — Containerization (Docker)
-- [ ] Rung 4 — Cloud deployment
-- [ ] Rung 5 — Monitoring & logging (request/response logging, basic error tracking, latency checks on the deployed endpoint)
-- [ ] Rung 6 — CI/CD (automated build + test on push, so deployments aren't manual)
-- [ ] Rung 7 — Documentation & polish (finalize README, demo instructions, clean up code/comments for portfolio presentation)
+- [x] Rung 3 — Containerization (Docker)
+- [x] Rung 4 — Cloud deployment
+- [ ] Rung 5 — Skipped (domain + HTTPS not needed for this stage)
+- [x] Rung 6 — CI/CD (automated build + deploy on push via GitHub Actions)
+- [x] Rung 7 — Load testing + documentation polish
 
 ## Tech Stack
 
@@ -41,3 +39,17 @@ These are data-centric improvements — the deployment pipeline (ONNX export, Fa
 - FastAPI
 - OpenCV (NMS)
 - NumPy, Pillow
+
+## Load Testing Results
+
+Load tested the live `/predict` endpoint (AWS EC2, t3.micro) using Locust at increasing concurrency levels:
+
+| Concurrent Users | Median (ms) | p95 (ms) | RPS | Failures |
+|---|---|---|---|---|
+| 10 | 380 | 700 | 5.4 | 0 |
+| 20 | 1100 | 1500 | 7.6 | 0 |
+| 50 | 5000 | 5800 | 7.2 | 0 |
+
+**Finding:** Throughput plateaus around 7-8 RPS regardless of concurrent load, while latency scales sharply past 20 users. This points to single-worker, CPU-bound inference on a t3.micro as the bottleneck — the server queues requests rather than processing them in parallel. Zero failures at every load level, so the system degrades gracefully (slower) rather than crashing under load.
+
+**Next step to improve throughput:** run multiple uvicorn workers, or move to a larger instance type with more CPU.
