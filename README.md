@@ -4,7 +4,7 @@ A YOLOv8-based object detection system for traffic/CCTV imagery, deployed via ON
 
 ## Demo
 
-http://13.62.189.78:8000/docs
+live URL: http://13.62.189.78:8000/docs
 
 https://github.com/user-attachments/assets/44106f12-9f05-4930-a999-e86ad0a6077c
 
