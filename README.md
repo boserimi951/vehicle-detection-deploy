@@ -4,7 +4,9 @@ A YOLOv8-based object detection system for traffic/CCTV imagery, deployed via ON
 
 ## Demo
 
-<img src="docs/demo.mov" alt="Demo of the /predict endpoint" width="900">
+
+https://github.com/user-attachments/assets/44106f12-9f05-4930-a999-e86ad0a6077c
+
 
 ## Overview
 
