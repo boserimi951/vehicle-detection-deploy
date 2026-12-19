@@ -1,9 +1,10 @@
 # Traffic & Vehicle Object Detection — Deployment Pipeline
 
-A YOLOv8-based object detection system for traffic/CCTV imagery, deployed via ONNX export and served through a FastAPI endpoint.
+A YOLOv8-based object detection system for traffic/CCTV imagery, deployed via ONNX export and served through a FastAPI endpoint and hosted in AWS server.
 
 ## Demo
 
+http://13.62.189.78:8000/docs
 
 https://github.com/user-attachments/assets/44106f12-9f05-4930-a999-e86ad0a6077c
 
