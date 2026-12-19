@@ -9,12 +9,11 @@ Live URL: http://13.62.189.78:8000/docs
 https://github.com/user-attachments/assets/44106f12-9f05-4930-a999-e86ad0a6077c
 
 
-## Overview
+## EVALUATION
 
 - **Model**: YOLOv8, exported to ONNX for lightweight, framework-independent inference
-- **Classes (11)**: pickup_truck, car, articulated_truck, bus, motorized_vehicle, work_van, single_unit_truck, pedestrian, bicycle, non-motorized_vehicle, motorcycle
-- **Serving**: FastAPI `/predict` endpoint accepting image uploads, returning bounding boxes with class labels and confidence scores
-- **Pipeline**: preprocess (letterbox resize/pad) → ONNX inference → postprocess (confidence threshold, NMS, coordinate rescaling to original image space)
+- **Classes (11)**: pickup_truck, car, articulated_truck, bus, motorized_vehicle, work_van, single_unit_truck, pedestrian, bicycle, non-motorized_vehicle, motorcyclE
+- **Metrics**: Accuracy, Precision, Recall, Average-Precision, mAP50, mAP50-95, F1 Curve, Confusion_Matrix
 
 ## Model Limitations & Future Improvements
 
