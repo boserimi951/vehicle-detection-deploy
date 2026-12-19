@@ -30,19 +30,26 @@ These are data-centric improvements — the deployment pipeline (ONNX export, Fa
 
 ## Deployment Pipeline
 
-- [x] Rung 3 — Containerization (Docker)
-- [x] Rung 4 — Cloud deployment
-- [ ] Rung 5 — Skipped (domain + HTTPS not needed for this stage)
-- [x] Rung 6 — CI/CD (automated build + deploy on push via GitHub Actions)
-- [x] Rung 7 — Load testing + documentation polish
+![alt text](yolov8_simple_pipeline_diagram.png)
+
+## Set-Up and Run
+
+![alt text](Terminal-1.png)
 
 ## Tech Stack
 
+- Pytorch
+- NumPy, Pillow
 - YOLOv8 (Ultralytics)
 - ONNX Runtime
 - FastAPI
-- OpenCV (NMS)
-- NumPy, Pillow
+- Docker
+- OpenCV
+- Non Maximum Supression(NMS)
+- INT8 quantization
+- CI/CD
+- Locust
+
 
 ## Load Testing Results
 
