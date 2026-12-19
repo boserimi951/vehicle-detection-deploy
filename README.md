@@ -2,6 +2,8 @@
 
 A YOLOv8-based object detection system for traffic/CCTV imagery, deployed via ONNX export and served through a FastAPI endpoint.
 
+![Demo](docs/Live%20URL%20Demo.gif)
+
 ## Overview
 
 - **Model**: YOLOv8, exported to ONNX for lightweight, framework-independent inference
