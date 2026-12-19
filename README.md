@@ -57,9 +57,7 @@ These are data-centric improvements — the deployment pipeline (ONNX export, Fa
 
 ## Set-Up and Run
 
-![alt text](Check-the-connection-1.png)
-
-![alt text](Terminal-1.png)
+![alt text](Terminal.png)
 
 ## Tech Stack
 
