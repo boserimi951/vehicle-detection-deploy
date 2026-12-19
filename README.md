@@ -26,6 +26,26 @@ The current model was trained on a class-imbalanced, low-resolution CCTV traffic
   **Bounding box localization** is imprecise due to inconsistent annotation quality in the source data
   **Confidence Threshold Cut-off** is chosen from the F1 Curve, where the blue line indicating a chosen threshold between 0.2 to 0.4 where the model's performance is good across classes
 
+  ## Architecture
+
+```mermaid
+flowchart TD
+  A[Browser] --> B[Security group: port 8000]
+  subgraph AWS[AWS eu-north-1]
+    B --> E
+    subgraph EC2[EC2 t3.micro]
+      subgraph D[Docker container]
+        E[uvicorn] --> F[FastAPI /predict] --> G[ONNX Runtime]
+      end
+    end
+  end
+```
+
+```mermaid
+flowchart LR
+  M[Your Mac] -->|git push main| G[GitHub] --> A[GitHub Actions] --> X[EC2]
+```
+
   
 3. **Benchmark externally** — compare against a public dataset like BDD100K or MIO-TCD to isolate whether performance gaps stem from data quality or model architecture.
 
