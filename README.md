@@ -20,18 +20,14 @@ https://github.com/user-attachments/assets/44106f12-9f05-4930-a999-e86ad0a6077c
 <img width="2250" height="1500" alt="BoxF1_curve" src="https://github.com/user-attachments/assets/f876941f-69b0-47c0-bd76-8f4cb14b9f12" />
 
 
-## Model Limitations & Future Improvements
-
 The current model was trained on a class-imbalanced, low-resolution CCTV traffic dataset, which produces two measurable effects:
 
 - **Classification confidence** is strong for well-represented classes (e.g., cars at 0.94 confidence in testing) but weak for underrepresented ones
-- **Bounding box localization** is imprecise due to inconsistent annotation quality in the source data
+  **Bounding box localization** is imprecise due to inconsistent annotation quality in the source data
+  **Confidence Threshold Cut-off** is chosen from the F1 Curve, where the blue line indicating a chosen threshold between 0.2 to 0.4 where the model's performance is good across classes
 
-Given more time, I would prioritize:
-
-1. **Rebalance the data** — audit per-class sample counts and rebalance or reweight underrepresented classes
-2. **Validate annotation quality** — re-label a sample subset and check inter-annotator agreement
-3. **Benchmark externally** — compare against a public dataset like BDD100K or MIO-TCD to isolate whether performance gaps stem from data quality or model architecture
+  
+3. **Benchmark externally** — compare against a public dataset like BDD100K or MIO-TCD to isolate whether performance gaps stem from data quality or model architecture.
 
 These are data-centric improvements — the deployment pipeline (ONNX export, FastAPI serving, containerization) is independent of model quality and would carry over unchanged to an improved model.
 
