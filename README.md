@@ -15,6 +15,11 @@ https://github.com/user-attachments/assets/44106f12-9f05-4930-a999-e86ad0a6077c
 - **Classes (11)**: pickup_truck, car, articulated_truck, bus, motorized_vehicle, work_van, single_unit_truck, pedestrian, bicycle, non-motorized_vehicle, motorcyclE
 - **Metrics**: Accuracy, Precision, Recall, Average-Precision, mAP50, mAP50-95, F1 Curve, Confusion_Matrix
 
+<img width="3000" height="2250" alt="confusion_matrix_normalized" src="https://github.com/user-attachments/assets/5da4e9c9-0cb8-46bd-a202-fa7c0699dcd5" />
+<img width="2400" height="1200" alt="results" src="https://github.com/user-attachments/assets/3f3502a9-272a-481b-843f-e07f8fa2b109" />
+<img width="2250" height="1500" alt="BoxF1_curve" src="https://github.com/user-attachments/assets/f876941f-69b0-47c0-bd76-8f4cb14b9f12" />
+
+
 ## Model Limitations & Future Improvements
 
 The current model was trained on a class-imbalanced, low-resolution CCTV traffic dataset, which produces two measurable effects:
